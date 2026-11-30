@@ -11,6 +11,11 @@
   "capabilities": {
     "skills": [
       {
+        "id": "align-intent",
+        "path": "skills/align-intent/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "architect",
         "path": "skills/architect/SKILL.md",
         "enabledDefault": true

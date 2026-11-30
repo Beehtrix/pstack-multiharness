@@ -1,0 +1,2091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23081221'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%233b9eff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%2322c55e'/%3E%3C/svg%3E">
+  <title>Align Intent</title>
+  <style>
+    :root {
+      --bg: #081221;
+      --bg-surface: #0e1c31;
+      --bg-card: #12233c;
+      --bg-elevated: #172d4c;
+      --bg-inset: #0a1628;
+      --border: #233c5e;
+      --border-strong: #385c8d;
+      --text: #e6eef8;
+      --text-muted: #9eb5cf;
+      --text-dim: #738eab;
+      --accent: #3b9eff;
+      --accent-soft: rgba(59, 158, 255, 0.14);
+      --accent-border: rgba(59, 158, 255, 0.52);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.14);
+      --success-border: rgba(34, 197, 94, 0.45);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.48);
+      --clarify: #38bdf8;
+      --clarify-soft: rgba(56, 189, 248, 0.13);
+      --clarify-border: rgba(56, 189, 248, 0.52);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(1080px 500px at 14% -8%, rgba(59, 158, 255, 0.11), transparent 60%),
+        radial-gradient(880px 440px at 88% 0%, rgba(34, 197, 94, 0.06), transparent 55%),
+        var(--bg);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 18, 33, 0.93);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .round-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      flex: none;
+    }
+
+    .sync-pill.is-processing .sync-dot {
+      background: var(--amber);
+      animation: pulseDot 1.2s ease-in-out infinite;
+    }
+
+    .sync-pill.has-update {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: #86efac;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    .tool-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .tool-btn:hover {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .progress-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress-track {
+      width: 140px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      flex: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      transition: width 260ms ease;
+    }
+
+    .progress-label {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-inline-start: auto;
+    }
+
+    .jump-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: border-color 140ms ease, color 140ms ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .jump-pill.is-submitted {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #fcd34d;
+    }
+    .jump-pill.is-clarifying {
+      background: var(--clarify-soft);
+      border-color: var(--clarify-border);
+      color: #7dd3fc;
+    }
+    .jump-pill.is-settled {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: #86efac;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Agent Banner */
+    .agent-banner {
+      background: linear-gradient(135deg, rgba(18, 35, 60, 0.96), rgba(14, 28, 49, 0.96));
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .agent-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .agent-banner-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    .agent-banner-meta {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+    }
+
+    .agent-banner p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Collapsible Disclosure Styling (modern-web-guidance accordion) */
+    details.disclosure-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    details.disclosure-box > summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      user-select: none;
+    }
+    details.disclosure-box > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.disclosure-box > summary:hover {
+      background: rgba(59, 158, 255, 0.06);
+    }
+    details.disclosure-box > summary::before {
+      content: "";
+      inline-size: 14px;
+      block-size: 14px;
+      flex-shrink: 0;
+      background-color: var(--text-muted);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+    details.disclosure-box[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    details.disclosure-box::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+    details.disclosure-box:not([open])::details-content {
+      block-size: 0;
+    }
+    details.disclosure-box[open]::details-content {
+      block-size: auto;
+    }
+
+    details.disclosure-box[open] > summary .hint-closed,
+    details.disclosure-box:not([open]) > summary .hint-open {
+      display: none;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      details.disclosure-box > summary::before {
+        transition: rotate 180ms ease;
+      }
+      details.disclosure-box::details-content {
+        transition: block-size 220ms ease, content-visibility 220ms ease;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .summary-hint {
+      margin-inline-start: auto;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-dim);
+      font-weight: 500;
+    }
+
+    /* Reference Drawer */
+    .drawer-body {
+      padding: 14px 16px 16px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .drawer-body.single-col {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 860px) {
+      .drawer-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .drawer-col h2 {
+      margin: 0 0 10px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 7px;
+    }
+
+    .scope-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .scope-ref {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .scope-status {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-inline-start: auto;
+      white-space: nowrap;
+    }
+    .scope-status.clear {
+      background: var(--success-soft);
+      color: #86efac;
+    }
+    .scope-status.open {
+      background: var(--amber-soft);
+      color: #fcd34d;
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .glossary-item {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .glossary-item.is-pending { border-color: var(--amber-border); }
+    .glossary-item.is-resolved { border-color: var(--success-border); }
+
+    .glossary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .glossary-term {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .glossary-tag {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+    .glossary-item.is-pending .glossary-tag {
+      background: var(--amber-soft);
+      color: #fcd34d;
+    }
+    .glossary-item.is-resolved .glossary-tag {
+      background: var(--success-soft);
+      color: #86efac;
+    }
+
+    .glossary-avoid {
+      color: var(--text-dim);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      scroll-margin-top: 112px;
+      transition: border-color 180ms ease;
+    }
+    .q-card.is-submitted { border-color: var(--amber-border); }
+    .q-card.is-clarifying { border-color: var(--clarify-border); }
+    .q-card.is-settled { border-color: var(--success-border); }
+
+    .q-head {
+      padding: 15px 20px 14px;
+      background: rgba(10, 22, 40, 0.56);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .q-id {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #041122;
+    }
+
+    .q-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+    .q-tag.is-revised {
+      background: var(--clarify-soft);
+      border: 1px solid var(--clarify-border);
+      color: #7dd3fc;
+    }
+
+    .q-ref-link {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 158, 255, 0.32);
+      color: #93c5fd;
+    }
+
+    .q-status-pill {
+      margin-inline-start: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .q-status-pill.open {
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text-muted);
+    }
+    .q-status-pill.clarifying {
+      background: var(--clarify-soft);
+      border: 1px solid var(--clarify-border);
+      color: #7dd3fc;
+    }
+    .q-status-pill.submitted {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #fcd34d;
+    }
+    .q-status-pill.settled {
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #86efac;
+    }
+
+    .q-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .q-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Plain /bro prose */
+    .q-plain {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      color: #dbe7f5;
+      line-height: 1.62;
+    }
+    .q-plain p {
+      margin: 0;
+    }
+
+    /* Revision callout when agent updated card after Clarify */
+    .revision-banner {
+      background: var(--clarify-soft);
+      border: 1px solid var(--clarify-border);
+      border-left: 4px solid var(--clarify);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #e0f2fe;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .revision-banner strong {
+      color: #7dd3fc;
+    }
+
+    /* Expandable Deep Dive */
+    .deep-dive-body {
+      padding: 12px 15px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.58;
+    }
+    .deep-dive-body p {
+      margin: 0;
+    }
+    .deep-dive-sub {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+    .code-ref-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .code-ref-chip {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      color: #93c5fd;
+    }
+    .edge-list {
+      margin: 0;
+      padding-inline-start: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* Option-Reactive Interactive Visual Stage */
+    .diagram-stage {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diagram-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .diagram-title-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #93c5fd;
+    }
+    .preview-pill.is-rec {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: #86efac;
+    }
+
+    .diagram-label {
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stage-mode-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .stage-mode-btn {
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .stage-mode-btn:hover {
+      color: var(--text);
+      background: rgba(59, 158, 255, 0.08);
+    }
+    .stage-mode-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: #93c5fd;
+    }
+
+    .diagram-viewport {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .diagram-viewport svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Automatic option-highlighting hooks for unified interactive SVGs (works for any option ID) */
+    .diagram-viewport [data-option] {
+      opacity: 0.26;
+      transition: opacity 180ms ease, filter 180ms ease;
+    }
+    .diagram-viewport [data-option].is-option-active {
+      opacity: 1;
+      filter: drop-shadow(0 0 8px rgba(59, 158, 255, 0.25));
+    }
+    .diagram-viewport [data-only-option] {
+      display: none;
+    }
+    .diagram-viewport [data-only-option].is-option-active {
+      display: inline;
+    }
+
+    .diagram-caption-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(14, 28, 49, 0.78);
+      border: 1px solid var(--border);
+    }
+
+    .diagram-caption {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .implication-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .implication-chip {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: #cbd8ea;
+    }
+
+    /* Compare-All Visual Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .compare-card {
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .compare-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .compare-card.is-selected {
+      border-color: var(--accent);
+      background: rgba(59, 158, 255, 0.10);
+    }
+    .compare-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .compare-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    .compare-card p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Recommendation Callout */
+    .rec-box {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.10), rgba(59, 158, 255, 0.07));
+      border: 1px solid var(--success-border);
+      border-left: 4px solid var(--success);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: #dcfce7;
+    }
+    .rec-box strong {
+      color: #86efac;
+    }
+
+    /* Form Controls */
+    .q-prompt {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .q-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .q-legend {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .option-row {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+    .option-row:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
+    }
+    .option-row:has(input:checked) {
+      border-color: var(--accent);
+      background: rgba(59, 158, 255, 0.11);
+    }
+
+    .option-row input[type="radio"] {
+      margin: 3px 0 0;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .option-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .option-label {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rec-tag {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border: 1px solid var(--success-border);
+      color: #86efac;
+    }
+
+    .option-detail {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .option-tradeoffs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .option-tradeoffs.is-compact {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tradeoff-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .tradeoff-col.is-pros {
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.28);
+      color: #dcfce7;
+    }
+    .tradeoff-col.is-cons {
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      color: #fee2e2;
+    }
+
+    .tradeoff-head {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tradeoff-col.is-pros .tradeoff-head {
+      color: #86efac;
+    }
+    .tradeoff-col.is-cons .tradeoff-head {
+      color: #fca5a5;
+    }
+
+    .tradeoff-item {
+      display: block;
+      padding-left: 12px;
+      position: relative;
+    }
+    .tradeoff-col.is-pros .tradeoff-item::before {
+      content: "+";
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+      font-weight: 700;
+    }
+    .tradeoff-col.is-cons .tradeoff-item::before {
+      content: "-";
+      position: absolute;
+      left: 1px;
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    /* Comments Field */
+    .comment-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .comment-field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .comment-field textarea {
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.48;
+    }
+    .comment-field textarea:focus {
+      border-color: var(--accent);
+    }
+    .comment-field textarea[aria-invalid="true"] {
+      border-color: var(--danger);
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .submit-hint {
+      font-size: 12px;
+      color: var(--text-dim);
+      max-width: 480px;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-inline-start: auto;
+    }
+
+    .clarify-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--clarify-border);
+      background: var(--clarify-soft);
+      color: #7dd3fc;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease, transform 80ms ease;
+    }
+    .clarify-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: var(--clarify);
+      color: #e0f2fe;
+    }
+    .clarify-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .clarify-btn:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+
+    .submit-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 20px;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #041122;
+      cursor: pointer;
+      transition: background 140ms ease, transform 80ms ease;
+    }
+    .submit-btn:hover:not(:disabled) {
+      background: #60b3ff;
+    }
+    .submit-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: progress;
+    }
+
+    .form-error {
+      font-size: 12.5px;
+      color: #fca5a5;
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Status Summary Boxes (Submitted / Settled / Clarifying) */
+    .status-summary {
+      background: var(--bg-inset);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .status-summary.is-settled {
+      border-color: var(--success-border);
+      background: rgba(34, 197, 94, 0.06);
+    }
+    .status-summary.is-submitted {
+      border-color: var(--amber-border);
+      background: rgba(245, 158, 11, 0.06);
+    }
+    .status-summary.is-clarifying {
+      border-color: var(--clarify-border);
+      background: rgba(56, 189, 248, 0.07);
+    }
+
+    .status-summary-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+
+    .user-note-box {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-left: 3px solid var(--border-strong);
+      background: rgba(8, 18, 33, 0.65);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .agent-resolution {
+      font-size: 13.5px;
+      color: #dcfce7;
+      padding: 8px 11px;
+      border-left: 3px solid var(--success);
+      background: rgba(34, 197, 94, 0.10);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* Pause animations cleanly */
+    body.animations-paused svg *,
+    body.animations-paused .sync-dot {
+      animation-play-state: paused !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      svg *, .sync-dot {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Update toast when SSE detects newer agent state */
+    .update-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: #0d2638;
+      border: 1px solid var(--success-border);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      color: #dcfce7;
+      font-size: 13px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+  <style id="session-custom-css"></style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <span class="round-badge" id="round-badge">Round 1</span>
+          <h1 id="page-title">Align Intent</h1>
+        </div>
+        <div class="header-controls">
+          <button type="button" class="sync-pill" id="sync-pill" title="Click to reload latest state from the agent">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-text">Synced · v1</span>
+          </button>
+          <button type="button" class="tool-btn" id="btn-toggle-anim" aria-pressed="false">Pause animations</button>
+          <button type="button" class="tool-btn" id="btn-refresh">Refresh</button>
+        </div>
+      </div>
+      <div class="progress-strip">
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <span class="progress-label" id="progress-label">0 / 0 settled</span>
+        <nav class="jump-nav" id="jump-nav" aria-label="Jump to question"></nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="agent-banner" aria-live="polite">
+      <div class="agent-banner-head">
+        <span class="agent-banner-title" id="agent-banner-title">Status · Loading</span>
+        <span class="agent-banner-meta" id="agent-banner-meta">v1</span>
+      </div>
+      <p id="agent-banner-msg">Loading design tree…</p>
+    </section>
+
+    <details class="disclosure-box" id="ref-drawer" hidden>
+      <summary>
+        <span id="ref-drawer-title">Scope &amp; Live Domain Glossary</span>
+        <span class="summary-hint"><span class="hint-closed">Expand</span><span class="hint-open">Collapse</span></span>
+      </summary>
+      <div class="drawer-body" id="drawer-body">
+        <div class="drawer-col" id="scope-col">
+          <h2 id="scope-heading">Items in Scope</h2>
+          <div class="scope-grid" id="scope-grid"></div>
+        </div>
+        <div class="drawer-col" id="glossary-col">
+          <h2 id="glossary-heading">Domain Glossary</h2>
+          <div class="glossary-list" id="glossary-list"></div>
+        </div>
+      </div>
+    </details>
+
+    <section class="questions-list" id="questions-list" aria-label="Alignment questions"></section>
+  </main>
+
+  <div class="update-toast" id="update-toast" role="status" aria-live="polite" hidden>
+    <span id="update-toast-text">New updates ready from the agent.</span>
+    <button type="button" class="tool-btn" id="btn-toast-refresh" style="background: var(--success); border-color: var(--success); color: #041122;">Refresh page</button>
+  </div>
+
+  <script>
+    let loadedVersion = 0;
+    let currentState = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function toParagraphs(value) {
+      if (!value) return [];
+      if (Array.isArray(value)) return value.map(s => String(s).trim()).filter(Boolean);
+      return String(value).split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function buildIssueHref(state, itemOrNum) {
+      if (typeof itemOrNum === 'object' && itemOrNum && itemOrNum.url) return itemOrNum.url;
+      const base = state.issueBaseUrl || '';
+      if (!base) return '';
+      const num = typeof itemOrNum === 'object' ? (itemOrNum.num ?? itemOrNum.id) : itemOrNum;
+      return `${base.replace(/\/$/, '')}/${num}`;
+    }
+
+    function fallbackOptionSvg(q, opt) {
+      const accent = opt && opt.recommended ? '#22c55e' : '#3b9eff';
+      const label = opt ? `Option ${opt.id}: ${opt.label}` : q.title;
+      const detail = (opt && (opt.visualCaption || opt.detail)) || q.diagramCaption || '';
+      return `
+        <svg viewBox="0 0 760 132" role="img" aria-label="${escapeHtml(label)}">
+          <rect x="0" y="0" width="760" height="132" rx="8" fill="#091425"/>
+          <rect x="18" y="18" width="724" height="96" rx="8" fill="#0f2038" stroke="${accent}" stroke-width="1.6"/>
+          <text x="36" y="54" fill="${accent}" font-size="14" font-weight="700" font-family="system-ui, sans-serif">${escapeHtml(label)}</text>
+          <text x="36" y="84" fill="#cbd8ea" font-size="12.5" font-family="system-ui, sans-serif">${escapeHtml(detail.slice(0, 96))}</text>
+        </svg>
+      `;
+    }
+
+    function hasPerOptionVisuals(q) {
+      return (q.options || []).some(o => Boolean(o.visualSvg));
+    }
+
+    function renderSelectedVisualHtml(q, choiceId) {
+      const opt = (q.options || []).find(o => o.id === choiceId) || (q.options || [])[0];
+      if (opt && opt.visualSvg) return opt.visualSvg;
+      if (q.diagramSvg) return q.diagramSvg;
+      return fallbackOptionSvg(q, opt);
+    }
+
+    function renderCaptionHtml(q, choiceId) {
+      const opt = (q.options || []).find(o => o.id === choiceId) || (q.options || [])[0];
+      const caption = (opt && opt.visualCaption) || q.diagramCaption || (opt && opt.detail) || '';
+      const implications = (opt && Array.isArray(opt.implications)) ? opt.implications : [];
+      return `
+        <p class="diagram-caption">${escapeHtml(caption)}</p>
+        ${implications.length > 0 ? `
+          <ul class="implication-list" aria-label="Implications of Option ${escapeHtml(opt ? opt.id : '')}">
+            ${implications.map(imp => `<li class="implication-chip">${escapeHtml(imp)}</li>`).join('')}
+          </ul>
+        ` : ''}
+      `;
+    }
+
+    function renderTradeoffsHtml(opt, compact = false) {
+      const pros = (opt && Array.isArray(opt.pros)) ? opt.pros.filter(Boolean) : [];
+      const cons = (opt && Array.isArray(opt.cons)) ? opt.cons.filter(Boolean) : [];
+      if (pros.length === 0 && cons.length === 0) return '';
+      return `
+        <span class="option-tradeoffs${compact ? ' is-compact' : ''}">
+          ${pros.length > 0 ? `
+            <span class="tradeoff-col is-pros">
+              <span class="tradeoff-head">Pros</span>
+              ${pros.map(p => `<span class="tradeoff-item">${escapeHtml(p)}</span>`).join('')}
+            </span>
+          ` : ''}
+          ${cons.length > 0 ? `
+            <span class="tradeoff-col is-cons">
+              <span class="tradeoff-head">Cons</span>
+              ${cons.map(c => `<span class="tradeoff-item">${escapeHtml(c)}</span>`).join('')}
+            </span>
+          ` : ''}
+        </span>
+      `;
+    }
+
+    function renderCompareGridHtml(q, activeChoiceId) {
+      return `
+        <div class="compare-grid">
+          ${(q.options || []).map(opt => {
+            const isSel = opt.id === activeChoiceId;
+            const svg = opt.visualSvg || q.diagramSvg || fallbackOptionSvg(q, opt);
+            const cap = opt.visualCaption || opt.detail || '';
+            return `
+              <button type="button" class="compare-card ${isSel ? 'is-selected' : ''}" data-compare-pick="${escapeHtml(opt.id)}" data-qid="${escapeHtml(q.id)}" aria-pressed="${isSel ? 'true' : 'false'}">
+                <div class="compare-card-head">
+                  <span>Option ${escapeHtml(opt.id)} · ${escapeHtml(opt.label)}</span>
+                  ${opt.recommended ? '<span class="rec-tag">Rec</span>' : ''}
+                </div>
+                <div class="diagram-viewport" data-selected-option="${escapeHtml(opt.id)}">${svg}</div>
+                <p>${escapeHtml(cap)}</p>
+                ${renderTradeoffsHtml(opt, true)}
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function syncSmilAnimations(paused) {
+      document.querySelectorAll('svg').forEach(svg => {
+        try {
+          if (paused && typeof svg.pauseAnimations === 'function') svg.pauseAnimations();
+          else if (!paused && typeof svg.unpauseAnimations === 'function') svg.unpauseAnimations();
+        } catch {}
+      });
+    }
+
+    function applyUnifiedOptionHooks(container, choiceId) {
+      if (!container) return;
+      container.querySelectorAll('[data-option]').forEach(el => {
+        const tokens = (el.getAttribute('data-option') || '').split(/\s+/).filter(Boolean);
+        el.classList.toggle('is-option-active', tokens.includes(choiceId));
+      });
+      container.querySelectorAll('[data-only-option]').forEach(el => {
+        const tokens = (el.getAttribute('data-only-option') || '').split(/\s+/).filter(Boolean);
+        el.classList.toggle('is-option-active', tokens.includes(choiceId));
+      });
+    }
+
+    function updateVisualStage(card, q, choiceId, stageMode) {
+      const opt = (q.options || []).find(o => o.id === choiceId) || (q.options || [])[0];
+      if (!opt) return;
+
+      const stage = card.querySelector('.diagram-stage');
+      if (!stage) return;
+
+      const mode = stageMode || stage.getAttribute('data-stage-mode') || 'selected';
+      stage.setAttribute('data-stage-mode', mode);
+
+      const pill = stage.querySelector('[data-preview-pill]');
+      if (pill) {
+        pill.textContent = `Previewing Option ${opt.id} · ${opt.label}`;
+        pill.classList.toggle('is-rec', Boolean(opt.recommended));
+      }
+
+      const selectedWrap = stage.querySelector('[data-selected-stage]');
+      const compareWrap = stage.querySelector('[data-compare-stage]');
+      const viewport = stage.querySelector('[data-main-viewport]');
+      const captionBar = stage.querySelector('[data-caption-bar]');
+
+      if (mode === 'compare' && compareWrap) {
+        if (selectedWrap) selectedWrap.hidden = true;
+        compareWrap.hidden = false;
+        compareWrap.innerHTML = renderCompareGridHtml(q, opt.id);
+        compareWrap.querySelectorAll('.compare-card').forEach(cc => {
+          const picked = cc.getAttribute('data-compare-pick');
+          applyUnifiedOptionHooks(cc.querySelector('.diagram-viewport'), picked);
+        });
+        compareWrap.querySelectorAll('[data-compare-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const picked = btn.getAttribute('data-compare-pick');
+            const radio = card.querySelector(`input[name="choiceId"][value="${CSS.escape(picked)}"]`);
+            if (radio) {
+              radio.checked = true;
+              radio.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          });
+        });
+      } else {
+        if (compareWrap) compareWrap.hidden = true;
+        if (selectedWrap) selectedWrap.hidden = false;
+        if (viewport) {
+          viewport.setAttribute('data-selected-option', opt.id);
+          if (hasPerOptionVisuals(q)) {
+            viewport.innerHTML = renderSelectedVisualHtml(q, opt.id);
+          }
+          applyUnifiedOptionHooks(viewport, opt.id);
+        }
+        if (captionBar) {
+          captionBar.innerHTML = renderCaptionHtml(q, opt.id);
+        }
+      }
+
+      stage.querySelectorAll('[data-stage-btn]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-stage-btn') === mode));
+      });
+
+      const liveNote = stage.querySelector('[data-stage-live]');
+      if (liveNote) {
+        liveNote.textContent = `Visual preview updated to Option ${opt.id}: ${opt.label}.`;
+      }
+
+      syncSmilAnimations(document.body.classList.contains('animations-paused'));
+    }
+
+    function renderDrawer(state) {
+      const scopeItems = state.scopeItems || state.issuesCovered || [];
+      const glossary = state.glossary || [];
+      const drawer = document.getElementById('ref-drawer');
+      if (scopeItems.length === 0 && glossary.length === 0) {
+        drawer.hidden = true;
+        return;
+      }
+      drawer.hidden = false;
+
+      const scopeCol = document.getElementById('scope-col');
+      const glossaryCol = document.getElementById('glossary-col');
+      const body = document.getElementById('drawer-body');
+
+      scopeCol.hidden = scopeItems.length === 0;
+      glossaryCol.hidden = glossary.length === 0;
+      body.classList.toggle('single-col', scopeItems.length === 0 || glossary.length === 0);
+
+      const parts = [];
+      if (scopeItems.length > 0) parts.push(`${scopeItems.length} Scope Items`);
+      if (glossary.length > 0) parts.push(`${glossary.length} Glossary Terms`);
+      document.getElementById('ref-drawer-title').textContent = state.drawerTitle || parts.join(' & ');
+
+      if (scopeItems.length > 0) {
+        document.getElementById('scope-grid').innerHTML = scopeItems.map(it => {
+          const cls = it.status === 'clear' ? 'clear' : 'open';
+          const tag = it.status === 'clear' ? 'Clear' : ((it.questions || []).join(', ') || 'Open');
+          const refLabel = it.ref || (it.num != null ? `#${it.num}` : '');
+          const href = buildIssueHref(state, it);
+          const refHtml = href
+            ? `<a class="scope-ref" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(refLabel)}</a>`
+            : `<span class="scope-ref">${escapeHtml(refLabel)}</span>`;
+          return `
+            <div class="scope-chip">
+              ${refHtml}
+              <span style="color: var(--text); flex: 1;">${escapeHtml(it.title)}</span>
+              <span class="scope-status ${cls}">${escapeHtml(tag)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (glossary.length > 0) {
+        document.getElementById('glossary-list').innerHTML = glossary.map(g => {
+          const cls = g.state === 'pending' ? 'is-pending' : (g.state === 'resolved' ? 'is-resolved' : '');
+          const tag = g.state === 'pending' ? 'Pending' : (g.state === 'resolved' ? 'Resolved' : (state.glossaryFile || 'Glossary'));
+          return `
+            <div class="glossary-item ${cls}">
+              <div class="glossary-head">
+                <span class="glossary-term">${escapeHtml(g.term)}</span>
+                <span class="glossary-tag">${escapeHtml(tag)}</span>
+              </div>
+              <div style="color: var(--text-muted);">${escapeHtml(g.definition)}</div>
+              ${g.avoid ? `<div class="glossary-avoid"><em>Avoid:</em> ${escapeHtml(g.avoid)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderDeepDiveHtml(q) {
+      const detailParagraphs = toParagraphs(q.details);
+      const codeRefs = Array.isArray(q.codeRefs) ? q.codeRefs : [];
+      const edgeCases = Array.isArray(q.edgeCases) ? q.edgeCases : [];
+      if (detailParagraphs.length === 0 && codeRefs.length === 0 && edgeCases.length === 0) {
+        return '';
+      }
+      return `
+        <details class="disclosure-box deep-dive">
+          <summary>
+            <span>More details (technical context, code &amp; edge cases)</span>
+            <span class="summary-hint"><span class="hint-closed">Expand</span><span class="hint-open">Collapse</span></span>
+          </summary>
+          <div class="deep-dive-body">
+            ${detailParagraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+            ${edgeCases.length > 0 ? `
+              <div>
+                <div class="deep-dive-sub">Edge cases &amp; implications</div>
+                <ul class="edge-list">
+                  ${edgeCases.map(ec => `<li>${escapeHtml(ec)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+            ${codeRefs.length > 0 ? `
+              <div>
+                <div class="deep-dive-sub">Code &amp; doc references</div>
+                <div class="code-ref-list">
+                  ${codeRefs.map(r => `<span class="code-ref-chip">${escapeHtml(r)}</span>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </details>
+      `;
+    }
+
+    function renderQuestionCard(state, q) {
+      const agentName = state.agentName || 'Agent';
+      const statusLabels = {
+        open: 'Open',
+        clarifying: 'Clarification sent · not answered',
+        submitted: 'Submitted · sent to agent',
+        settled: 'Settled'
+      };
+      const statusText = statusLabels[q.status] || 'Open';
+      const cardCls = q.status === 'settled'
+        ? 'is-settled'
+        : (q.status === 'submitted'
+          ? 'is-submitted'
+          : (q.status === 'clarifying' ? 'is-clarifying' : ''));
+
+      const refBadges = (q.issues || q.refs || []).map(item => {
+        const label = typeof item === 'object' ? (item.label || item.ref || `#${item.num}`) : (typeof item === 'number' ? `#${item}` : String(item));
+        const href = buildIssueHref(state, item);
+        return href
+          ? `<a class="q-ref-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+          : `<span class="q-ref-link">${escapeHtml(label)}</span>`;
+      }).join('');
+
+      const defaultChoice = (q.userAnswer && q.userAnswer.choiceId)
+        || (q.clarificationRequest && q.clarificationRequest.previewedChoiceId)
+        || q.recommendedOptionId
+        || (q.options && q.options[0] && q.options[0].id)
+        || '';
+      const activeOpt = (q.options || []).find(o => o.id === defaultChoice) || (q.options || [])[0];
+
+      const savedComment = q.status === 'clarifying'
+        ? ''
+        : ((q.userAnswer && q.userAnswer.comment) || '');
+
+      const isAnswered = q.status === 'submitted' || q.status === 'settled';
+      const isClarifying = q.status === 'clarifying';
+      const hideFormInitially = isAnswered || isClarifying;
+      const canCompare = hasPerOptionVisuals(q) && (q.options || []).length > 1;
+
+      const plainParas = toParagraphs(q.plain || q.eli15);
+
+      const revisionBannerHtml = q.revisionNote ? `
+        <div class="revision-banner">
+          <div><strong>Revised from your feedback:</strong> ${escapeHtml(q.revisionNote)}</div>
+        </div>
+      ` : '';
+
+      let summaryHtml = '';
+      if (isAnswered && q.userAnswer) {
+        summaryHtml = `
+          <div class="status-summary ${cardCls}" data-summary-for="${escapeHtml(q.id)}">
+            <div class="status-summary-head">
+              <span><strong>Your answer:</strong> Option ${escapeHtml(q.userAnswer.choiceId)} — ${escapeHtml(q.userAnswer.choiceLabel)}</span>
+              <button type="button" class="tool-btn" data-revise="${escapeHtml(q.id)}">Revise answer</button>
+            </div>
+            ${q.userAnswer.comment ? `<div class="user-note-box"><strong>Comment:</strong> ${escapeHtml(q.userAnswer.comment)}</div>` : ''}
+            ${q.agentResolution
+              ? `<div class="agent-resolution"><strong>${escapeHtml(agentName)}:</strong> ${escapeHtml(q.agentResolution)}</div>`
+              : `<div style="font-size: 12px; color: #fcd34d;">Sent to ${escapeHtml(agentName)} (seq #${q.userAnswer.seq}). Your next submit or a refresh will pick up the settled update and any follow-ups.</div>`
+            }
+          </div>
+        `;
+      } else if (isClarifying && q.clarificationRequest) {
+        summaryHtml = `
+          <div class="status-summary is-clarifying" data-summary-for="${escapeHtml(q.id)}">
+            <div class="status-summary-head">
+              <span><strong>Clarification sent</strong> (no option committed yet · seq #${q.clarificationRequest.seq})</span>
+              <button type="button" class="tool-btn" data-revise="${escapeHtml(q.id)}">Add note or answer anyway</button>
+            </div>
+            <div class="user-note-box"><strong>Your note:</strong> ${escapeHtml(q.clarificationRequest.comment)}</div>
+            <div style="font-size: 12px; color: #7dd3fc;">${escapeHtml(agentName)} is reviewing your feedback and will revise this question. Refresh once the green update badge appears.</div>
+          </div>
+        `;
+      }
+
+      const optionsHtml = (q.options || []).map(opt => {
+        const inputId = `opt-${q.id}-${opt.id}`;
+        const checked = opt.id === defaultChoice ? 'checked' : '';
+        return `
+          <label class="option-row" for="${escapeHtml(inputId)}">
+            <input type="radio" id="${escapeHtml(inputId)}" name="choiceId" value="${escapeHtml(opt.id)}" ${checked}>
+            <span class="option-text">
+              <span class="option-label">
+                <span>${escapeHtml(opt.id)}. ${escapeHtml(opt.label)}</span>
+                ${opt.recommended ? '<span class="rec-tag">Recommended</span>' : ''}
+              </span>
+              <span class="option-detail">${escapeHtml(opt.detail)}</span>
+              ${renderTradeoffsHtml(opt, false)}
+            </span>
+          </label>
+        `;
+      }).join('');
+
+      return `
+        <article class="q-card ${cardCls}" id="card-${escapeHtml(q.id)}" data-question-id="${escapeHtml(q.id)}">
+          <div class="q-head">
+            <div class="q-meta-row">
+              <span class="q-id">${escapeHtml(q.id)}</span>
+              <span class="q-tag">Round ${q.round || 1}</span>
+              ${q.parentQuestionId ? `<span class="q-tag">Follow-up to ${escapeHtml(q.parentQuestionId)}</span>` : ''}
+              ${q.revisionNote ? '<span class="q-tag is-revised">Revised</span>' : ''}
+              ${q.category ? `<span class="q-tag">${escapeHtml(q.category)}</span>` : ''}
+              ${refBadges}
+              <span class="q-status-pill ${escapeHtml(q.status || 'open')}">${escapeHtml(statusText)}</span>
+            </div>
+            <h2 class="q-title" id="title-${escapeHtml(q.id)}">${escapeHtml(q.title)}</h2>
+          </div>
+
+          <div class="q-body">
+            ${revisionBannerHtml}
+
+            <div class="q-plain">
+              ${plainParas.map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+            </div>
+
+            ${renderDeepDiveHtml(q)}
+
+            <div class="diagram-stage" data-stage-mode="selected">
+              <div class="diagram-head">
+                <div class="diagram-title-group">
+                  <span class="preview-pill ${activeOpt && activeOpt.recommended ? 'is-rec' : ''}" data-preview-pill>
+                    Previewing Option ${escapeHtml(activeOpt ? activeOpt.id : '')} · ${escapeHtml(activeOpt ? activeOpt.label : '')}
+                  </span>
+                  ${q.diagramTitle ? `<span class="diagram-label">${escapeHtml(q.diagramTitle)}</span>` : ''}
+                </div>
+                ${canCompare ? `
+                  <div class="stage-mode-group" role="group" aria-label="Visual display mode">
+                    <button type="button" class="stage-mode-btn" data-stage-btn="selected" aria-pressed="true">Selected preview</button>
+                    <button type="button" class="stage-mode-btn" data-stage-btn="compare" aria-pressed="false">Compare all</button>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div data-selected-stage>
+                <div class="diagram-viewport" data-main-viewport data-selected-option="${escapeHtml(defaultChoice)}">
+                  ${renderSelectedVisualHtml(q, defaultChoice)}
+                </div>
+                <div class="diagram-caption-bar" data-caption-bar style="margin-top: 9px;">
+                  ${renderCaptionHtml(q, defaultChoice)}
+                </div>
+              </div>
+
+              <div data-compare-stage hidden></div>
+              <span class="sr-only" aria-live="polite" data-stage-live></span>
+            </div>
+
+            ${q.recommendation ? `
+              <div class="rec-box">
+                <strong>Recommendation:</strong> ${escapeHtml(q.recommendation)}
+              </div>
+            ` : ''}
+
+            ${summaryHtml}
+
+            <form class="q-form" method="POST" action="/api/answer" aria-labelledby="title-${escapeHtml(q.id)}" data-form-for="${escapeHtml(q.id)}" ${hideFormInitially ? 'hidden' : ''}>
+              ${q.questionPrompt ? `<p class="q-prompt">${escapeHtml(q.questionPrompt)}</p>` : ''}
+
+              <fieldset class="q-fieldset">
+                <legend class="q-legend">Click an option to preview its visual effect, then submit — or use Clarify below</legend>
+                ${optionsHtml}
+              </fieldset>
+
+              <div class="comment-field">
+                <label for="comment-${escapeHtml(q.id)}">Comments (optional with Submit · required for Clarify)</label>
+                <textarea id="comment-${escapeHtml(q.id)}" name="comment" placeholder="Add tweaks for your chosen option, OR explain what is unclear / misaligned and click Clarify without picking an option…">${escapeHtml(savedComment)}</textarea>
+              </div>
+
+              <div class="form-error" data-error-for="${escapeHtml(q.id)}" role="alert" hidden></div>
+
+              <div class="form-footer">
+                <span class="submit-hint"><strong>Clarify</strong> sends only your comment so ${escapeHtml(agentName)} revises the question. <strong>Submit</strong> commits your selected option.</span>
+                <div class="action-buttons">
+                  <button type="button" class="clarify-btn" data-clarify-for="${escapeHtml(q.id)}">Clarify</button>
+                  <button type="submit" class="submit-btn">Submit ${escapeHtml(q.id)} Answer</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindInteractions(state) {
+      document.querySelectorAll('.q-card').forEach(card => {
+        const qid = card.getAttribute('data-question-id');
+        const q = (state.questions || []).find(item => item.id === qid);
+        if (!q) return;
+
+        // Apply unified SVG option hooks on initial render
+        const initialChecked = card.querySelector('input[name="choiceId"]:checked');
+        const initialChoiceId = (initialChecked && initialChecked.value)
+          || q.recommendedOptionId
+          || (q.options && q.options[0] && q.options[0].id)
+          || '';
+        applyUnifiedOptionHooks(card.querySelector('[data-main-viewport]'), initialChoiceId);
+
+        // Option radio changes immediately update the visual preview without submitting
+        card.querySelectorAll('input[name="choiceId"]').forEach(radio => {
+          radio.addEventListener('change', () => {
+            if (radio.checked) {
+              updateVisualStage(card, q, radio.value);
+            }
+          });
+        });
+
+        // Selected preview vs Compare all toggle
+        card.querySelectorAll('[data-stage-btn]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mode = btn.getAttribute('data-stage-btn');
+            const checked = card.querySelector('input[name="choiceId"]:checked');
+            const activeId = (checked && checked.value)
+              || q.recommendedOptionId
+              || (q.options[0] && q.options[0].id);
+            updateVisualStage(card, q, activeId, mode);
+          });
+        });
+
+        // Clear invalid state when user types in comments box
+        const textarea = card.querySelector('textarea[name="comment"]');
+        const errBox = card.querySelector(`[data-error-for="${CSS.escape(qid)}"]`);
+        if (textarea) {
+          textarea.addEventListener('input', () => {
+            if (textarea.getAttribute('aria-invalid') === 'true' && textarea.value.trim()) {
+              textarea.removeAttribute('aria-invalid');
+              if (errBox) errBox.hidden = true;
+            }
+          });
+        }
+
+        // Re-open form on settled / submitted / clarifying cards
+        const reviseBtn = card.querySelector(`[data-revise="${CSS.escape(qid)}"]`);
+        if (reviseBtn) {
+          reviseBtn.addEventListener('click', () => {
+            const form = card.querySelector(`form[data-form-for="${CSS.escape(qid)}"]`);
+            const summary = card.querySelector(`[data-summary-for="${CSS.escape(qid)}"]`);
+            if (form) form.hidden = false;
+            if (summary) summary.hidden = true;
+          });
+        }
+
+        // Clarify button: sends ONLY comments without committing any option
+        const clarifyBtn = card.querySelector(`[data-clarify-for="${CSS.escape(qid)}"]`);
+        if (clarifyBtn) {
+          clarifyBtn.addEventListener('click', async () => {
+            const comment = textarea ? textarea.value.trim() : '';
+            if (!comment) {
+              if (errBox) {
+                errBox.textContent = 'Add a note in the comments box first so the agent knows what to clarify or rethink.';
+                errBox.hidden = false;
+              }
+              if (textarea) {
+                textarea.setAttribute('aria-invalid', 'true');
+                textarea.focus();
+              }
+              return;
+            }
+
+            if (errBox) errBox.hidden = true;
+            const checked = card.querySelector('input[name="choiceId"]:checked');
+            const submitBtn = card.querySelector('button[type="submit"]');
+            clarifyBtn.disabled = true;
+            if (submitBtn) submitBtn.disabled = true;
+            clarifyBtn.textContent = 'Sending note…';
+
+            try {
+              const resp = await fetch('/api/clarify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  questionId: qid,
+                  comment,
+                  previewedChoiceId: checked ? checked.value : null
+                })
+              });
+              const data = await resp.json();
+              if (!resp.ok || !data.ok) {
+                throw new Error(data.error || `HTTP ${resp.status}`);
+              }
+              sessionStorage.setItem('alignIntentFocusTarget', `card-${qid}`);
+              window.location.reload();
+            } catch (err) {
+              clarifyBtn.disabled = false;
+              if (submitBtn) submitBtn.disabled = false;
+              clarifyBtn.textContent = 'Clarify';
+              if (errBox) {
+                errBox.textContent = `Could not send clarification: ${err.message}`;
+                errBox.hidden = false;
+              }
+            }
+          });
+        }
+
+        // Submit button: commits selected choiceId + optional comment
+        const form = card.querySelector('form.q-form');
+        if (form) {
+          form.addEventListener('submit', async ev => {
+            ev.preventDefault();
+            const checked = form.querySelector('input[name="choiceId"]:checked');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            if (!checked) {
+              if (errBox) {
+                errBox.textContent = 'Select an option before submitting, or add a comment and click Clarify.';
+                errBox.hidden = false;
+              }
+              return;
+            }
+
+            if (errBox) errBox.hidden = true;
+            submitBtn.disabled = true;
+            if (clarifyBtn) clarifyBtn.disabled = true;
+            submitBtn.textContent = `Submitting ${qid}…`;
+
+            try {
+              const resp = await fetch('/api/answer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  questionId: qid,
+                  choiceId: checked.value,
+                  comment: textarea ? textarea.value : ''
+                })
+              });
+              const data = await resp.json();
+              if (!resp.ok || !data.ok) {
+                throw new Error(data.error || `HTTP ${resp.status}`);
+              }
+
+              const idx = currentState.questions.findIndex(item => item.id === qid);
+              const nextOpen = currentState.questions.find((item, i) => i > idx && item.status === 'open')
+                || currentState.questions.find(item => item.id !== qid && item.status === 'open');
+              sessionStorage.setItem('alignIntentFocusTarget', `card-${nextOpen ? nextOpen.id : qid}`);
+              window.location.reload();
+            } catch (err) {
+              submitBtn.disabled = false;
+              if (clarifyBtn) clarifyBtn.disabled = false;
+              submitBtn.textContent = `Submit ${qid} Answer`;
+              if (errBox) {
+                errBox.textContent = `Could not submit answer: ${err.message}`;
+                errBox.hidden = false;
+              }
+            }
+          });
+        }
+      });
+    }
+
+    function renderState(state) {
+      currentState = state;
+      loadedVersion = state.version || 1;
+      const agentName = state.agentName || 'Agent';
+
+      document.title = state.title || 'Align Intent';
+      document.getElementById('round-badge').textContent = `Round ${state.round || 1}`;
+      document.getElementById('page-title').textContent = state.title || 'Align Intent';
+
+      const customCssEl = document.getElementById('session-custom-css');
+      customCssEl.textContent = state.customCss || '';
+
+      const bannerTitle = state.agentStatus === 'aligned'
+        ? `${agentName} · Fully Aligned`
+        : (state.agentStatus === 'processing'
+          ? `${agentName} · Reviewing your input…`
+          : `${agentName} · Waiting for Round ${state.round || 1} input`);
+      document.getElementById('agent-banner-title').textContent = bannerTitle;
+      document.getElementById('agent-banner-meta').textContent = `state v${loadedVersion} · ${(state.questions || []).length} questions`;
+      document.getElementById('agent-banner-msg').textContent = state.agentMessage || '';
+
+      const syncPill = document.getElementById('sync-pill');
+      syncPill.classList.remove('has-update', 'is-processing');
+      if (state.agentStatus === 'processing') {
+        syncPill.classList.add('is-processing');
+        document.getElementById('sync-text').textContent = `Working · v${loadedVersion}`;
+      } else {
+        document.getElementById('sync-text').textContent = `Synced · v${loadedVersion}`;
+      }
+
+      const qs = state.questions || [];
+      const total = qs.length;
+      const settled = qs.filter(q => q.status === 'settled').length;
+      const submitted = qs.filter(q => q.status === 'submitted').length;
+      const clarifying = qs.filter(q => q.status === 'clarifying').length;
+      const open = total - settled - submitted - clarifying;
+      const pct = total > 0 ? Math.round(((settled + submitted * 0.5) / total) * 100) : 0;
+      document.getElementById('progress-fill').style.width = `${pct}%`;
+
+      const counts = [`${settled} settled`];
+      if (submitted > 0) counts.push(`${submitted} sent`);
+      if (clarifying > 0) counts.push(`${clarifying} clarifying`);
+      if (open > 0 || total === 0) counts.push(`${open} open`);
+      document.getElementById('progress-label').textContent = counts.join(' · ');
+
+      const jumpNav = document.getElementById('jump-nav');
+      jumpNav.innerHTML = qs.map(q => {
+        const cls = q.status === 'settled'
+          ? 'is-settled'
+          : (q.status === 'submitted'
+            ? 'is-submitted'
+            : (q.status === 'clarifying' ? 'is-clarifying' : ''));
+        const mark = q.status === 'settled'
+          ? '✓'
+          : (q.status === 'submitted' ? '•' : (q.status === 'clarifying' ? '?' : ''));
+        return `<a class="jump-pill ${cls}" href="#card-${escapeHtml(q.id)}">${escapeHtml(q.id)}${mark ? ` ${mark}` : ''}</a>`;
+      }).join('');
+
+      renderDrawer(state);
+
+      const container = document.getElementById('questions-list');
+      container.innerHTML = qs.map(q => renderQuestionCard(state, q)).join('');
+      bindInteractions(state);
+
+      const targetId = sessionStorage.getItem('alignIntentFocusTarget');
+      if (targetId) {
+        sessionStorage.removeItem('alignIntentFocusTarget');
+        const el = document.getElementById(targetId);
+        if (el) {
+          requestAnimationFrame(() => el.scrollIntoView({ behavior: 'auto', block: 'start' }));
+        }
+      }
+    }
+
+    function connectEvents() {
+      const es = new EventSource('/api/events');
+      es.addEventListener('state', ev => {
+        try {
+          const info = JSON.parse(ev.data);
+          if (typeof info.version === 'number' && info.version > loadedVersion) {
+            const pill = document.getElementById('sync-pill');
+            pill.classList.remove('is-processing');
+            pill.classList.add('has-update');
+            document.getElementById('sync-text').textContent = `Updates ready (v${info.version}) · Refresh`;
+
+            const toast = document.getElementById('update-toast');
+            document.getElementById('update-toast-text').textContent = `Agent updated the page (v${info.version}).`;
+            toast.hidden = false;
+          }
+        } catch {}
+      });
+    }
+
+    document.getElementById('sync-pill').addEventListener('click', () => window.location.reload());
+    document.getElementById('btn-refresh').addEventListener('click', () => window.location.reload());
+    document.getElementById('btn-toast-refresh').addEventListener('click', () => window.location.reload());
+    document.getElementById('btn-toggle-anim').addEventListener('click', ev => {
+      const btn = ev.currentTarget;
+      const paused = document.body.classList.toggle('animations-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play animations' : 'Pause animations';
+      syncSmilAnimations(paused);
+    });
+
+    async function boot() {
+      const resp = await fetch('/api/state', { cache: 'no-store' });
+      const state = await resp.json();
+      renderState(state);
+      connectEvents();
+    }
+
+    boot().catch(err => {
+      document.getElementById('agent-banner-msg').textContent = `Failed to load alignment state: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

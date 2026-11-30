@@ -24,7 +24,7 @@ When invoking this skill, the user may override defaults inline:
 
 - A reconciled audit or review report (default: the newest run under `$HOME/.agents/brutal-audit/<repo-slug>/` from the **brutal-audit** skill, or any report path or review summary the user supplies).
 - `gh` authenticated on the repository owner account (verify with `gh auth status`; never file issues under a review-only machine account).
-- `workrex` on `PATH`, the resolved max-judgment harness installed locally, and the `align-intent` skill installed locally (`$HOME/.agents/skills/align-intent/`).
+- `workrex` on `PATH` and the resolved max-judgment harness installed locally (with pstack, including the **align-intent** skill, installed).
 
 ## Step 1: Preflight and Parse the Review
 
@@ -69,7 +69,7 @@ Because `align-intent` serves its interactive interview on `127.0.0.1`, this age
    ```
 2. Write `$RUN_DIR/prompt-align-intent.md` with the decisions extracted in Step 1, the exact `ALIGN_DIR`, and any existing decision-log path (`docs/decisions/` or equivalent):
 
-   > Follow the `align-intent` skill (`$HOME/.agents/skills/align-intent/SKILL.md`) to prepare and serve an interactive browser interview for the architectural decisions flagged for reconsideration in `<RUN_DIR>/reconciled.md`.
+   > Follow the **align-intent** skill ([align-intent](../align-intent/SKILL.md)) to prepare and serve an interactive browser interview for the architectural decisions flagged for reconsideration in `<RUN_DIR>/reconciled.md`.
    >
    > **Context:**
    > - Read `<RUN_DIR>/reconciled.md` (specifically **Decisions Worth Revisiting**) and the relevant repository files plus existing decision records (`<DECISIONS_PATH>`) before drafting questions.
