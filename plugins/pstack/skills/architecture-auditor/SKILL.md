@@ -1,9 +1,9 @@
 ---
 name: architecture-auditor
-description: "Read-only audit of implemented architecture covering system boundaries, component ownership, public and internal contracts, state lifecycles, and dependency structure. Run ONLY when requested by name (/architecture-auditor, architecture-auditor, or upstream ln-56-architecture-auditor) or when explicitly asked for an architecture audit of boundaries, ownership, and contracts. Use brooks-audit instead for a Mermaid module dependency graph, circular imports, and Conway's Law alignment; use architect for pre-implementation design; use improve-codebase-architecture for refactoring proposals. Do not trigger on general code-quality, architecture, or refactoring discussion."
+description: "Read-only audit of implemented architecture covering system boundaries, component ownership, public and internal contracts, state lifecycles, and dependency structure. Run ONLY when requested by name (/architecture-auditor, architecture-auditor, or upstream ln-56-architecture-auditor) or when explicitly asked for an architecture audit of boundaries, ownership, and contracts. Use brooks-audit instead for a Mermaid module dependency graph, circular imports, and Conway's Law alignment; use codebase-auditor for whole-codebase code-level health and security; use architect for pre-implementation design; use improve-codebase-architecture for refactoring proposals. Do not trigger on general code-quality, architecture, or refactoring discussion."
 ---
 
-> **Provenance.** Vendored from [levnikolaevich/claude-code-skills](https://github.com/levnikolaevich/claude-code-skills) (`plugins/quality-assurance-suite/skills/ln-56-architecture-auditor/SKILL.md`) by Lev Nikolaevich at commit `809845957a79a8e470d97a794ab7f19fa4f246b7` (MIT License, see [LICENSE.claude-code-skills](LICENSE.claude-code-skills)). Renamed from `ln-56-architecture-auditor` to `architecture-auditor` to match pstack skill naming. Fork changes: rename, explicit-invocation description, and closing read-only, decision-log, and `poteto-mode` hand-off note.
+> **Provenance.** Vendored from [levnikolaevich/claude-code-skills](https://github.com/levnikolaevich/claude-code-skills) (`plugins/quality-assurance-suite/skills/ln-56-architecture-auditor/SKILL.md`) by Lev Nikolaevich at commit `809845957a79a8e470d97a794ab7f19fa4f246b7` (MIT License, see [LICENSE.claude-code-skills](LICENSE.claude-code-skills)). Renamed from `ln-56-architecture-auditor` to `architecture-auditor` to match pstack skill naming. Fork changes: rename, explicit-invocation description, and closing read-only, language-agnostic discovery, decision-log, and `poteto-mode` hand-off note.
 
 # Architecture Auditor
 
@@ -128,5 +128,6 @@ Report in the user's language, in this order; label all five fields and state ea
 ## Fork boundaries and hand-off
 
 - **Read-only.** Output the report in the conversation and never edit code or write files into the project.
+- **Language-agnostic discovery.** Discover the project's language, framework, and tooling stack from the repository itself, along with its own lint, type-check, test, and audit commands. Treat those repository-defined commands and configurations as the authoritative source of language-specific standards rather than imposing external language-, framework-, or tool-specific rules.
 - **Decision records.** Do not write decision records or introduce a new ADR format. When this audit surfaces a decision worth recording, note it in the report and point to the project's existing decision-log convention, such as `docs/decisions/`.
 - **Implementing changes.** Do not apply fixes from this skill. Route any recommended changes through pstack's normal workflow with the **poteto-mode** skill.
