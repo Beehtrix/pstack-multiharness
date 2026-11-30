@@ -61,6 +61,11 @@
         "enabledDefault": true
       },
       {
+        "id": "brutal-audit",
+        "path": "skills/brutal-audit/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "codebase-auditor",
         "path": "skills/codebase-auditor/SKILL.md",
         "enabledDefault": true
