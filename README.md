@@ -236,6 +236,7 @@ A localized bug with a demonstrated cause can use the [focused-fix exception](pl
 ## Details
 
 - [Skills and slash commands](docs/reference.md#slash-commands)
+- [Fork-specific workflows (`align-intent`, `brutal-audit`, `brutal-plan`)](docs/reference.md#fork-specific-workflows)
 - [Runtime setup](docs/reference.md#runtime-support)
 - [Models and dependencies](docs/reference.md#configuration-and-dependencies)
 - [Maintenance and port scope](docs/reference.md#maintenance)
@@ -253,6 +254,16 @@ To share feedback, submit a short, manually reviewed report through [GitHub issu
 Thanks for helping make this port better. Bug reports, documentation fixes, and runtime improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks and where your change belongs. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
 To support maintenance of this port, [buy the maintainer a coffee](https://buymeacoffee.com/codenyer).
+
+## Fork-specific workflows
+
+> **Note:** `align-intent`, `brutal-audit`, and `brutal-plan` are authored for this fork's personal setup and workflow. `brutal-audit` and `brutal-plan` work in conjunction with **Rex** (terminal multiplexer/host) and the **[Workrex](https://github.com/kong109/workrex)** project (local and remote git worktree orchestration). They are explicitly invoked and do not alter pstack's automatic routing.
+
+- [`align-intent`](plugins/pstack/skills/align-intent/SKILL.md): local browser interview (`127.0.0.1`) with plain-language `/bro` summaries, pros and cons on every option, product-first recommendations, option-reactive animated SVG previews, Submit/Clarify rounds, and live glossary and decision updates. Runs standalone on any local harness with Node.js, and pairs with `brutal-plan`.
+- [`brutal-audit`](plugins/pstack/skills/brutal-audit/SKILL.md): runs two blind `architecture-auditor` passes in remote Workrex worktrees (Antigravity Gemini 4 Neon XHigh and Claude Opus Max) treating decision records as testable hypotheses, reconciles every finding against the repository in a third local Workrex worktree (Claude Fable High), and builds a comprehensive standalone HTML presentation.
+- [`brutal-plan`](plugins/pstack/skills/brutal-plan/SKILL.md): turns a reconciled audit or review into a live local `align-intent` interview on revisited decisions (run by a max-judgment agent and left running for async review), logs deduplicated GitHub issues via `gh` for every confirmed finding, and writes a conflict-free parallel-wave remediation plan prioritizing Rex remotes with local spillover. Supports inline overrides for the model and lane locations.
+
+See [Fork-specific workflows](docs/reference.md#fork-specific-workflows) for full usage, prerequisites, and override examples.
 
 ## Third-party skills
 

@@ -2,6 +2,15 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-Claude rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 0.9.155 - Add align-intent, brutal-audit, and brutal-plan fork skills and docs
+
+Bundles `align-intent` into pstack alongside two new fork-specific Rex/Workrex audit-and-planning workflow skills (`brutal-audit` and `brutal-plan`), and documents all three in `README.md` and `docs/reference.md`.
+
+- **`align-intent`.** Bundled into `plugins/pstack/skills/align-intent/` with portable skill-relative script paths (`scripts/grill-server.mjs`, `scripts/wait-answer.mjs`, `assets/grill.html`), per-option `pros` and `cons` rendering in option cards and the Compare-all grid, and an explicit product- and end-user-first recommendation policy (never constrained by implementation budget).
+- **`brutal-audit`.** Orchestrates two blind remote Workrex worktrees (Antigravity Gemini 4 Neon XHigh and Claude Opus Max) running `architecture-auditor` with decision logs treated as testable hypotheses, reconciles every finding against the repository in a third local Workrex worktree (Claude Fable High), and builds a comprehensive standalone HTML presentation (`presentation-guide.md`).
+- **`brutal-plan`.** Launches a local max-judgment agent (`strongest judgment` at highest supported effort, or user override) to run `align-intent` on revisited decisions for async review, logs deduplicated GitHub issues for every confirmed finding, and produces a conflict-free parallel-wave remediation plan prioritizing Rex remotes with local spillover (supporting model and lane-location overrides).
+- **Documentation.** Added `Fork-specific workflows` sections to `README.md` and `docs/reference.md` covering usage, prerequisites, Rex/Workrex integration, overrides, and personal-workflow scoping.
+
 ## 0.9.154 - Vendor codebase-auditor and add language-agnostic discovery
 
 Vendors `codebase-auditor` alongside the three existing read-only audit and debt skills, updates cross-auditor descriptions to state the division of labour, and adds language-agnostic stack and command discovery guidance across all four vendored skills.

@@ -64,6 +64,46 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 | `/brutal-plan` | turn a reconciled audit or review into a live local `align-intent` decision review (max-judgment agent), GitHub issues for confirmed findings, and a parallel-wave remediation plan across Rex remotes and local spillover (model and lane locations overridable) |
 | `/align-intent` | interactive local browser interview with pros/cons per option, option-reactive animated visuals, plain-language `/bro` summaries, Submit/Clarify rounds, and live glossary and decision docs |
 
+## Fork-specific workflows
+
+These three skills are built for this fork's personal setup and workflow rather than upstream pstack. `brutal-audit` and `brutal-plan` work in conjunction with **Rex** and the **[Workrex](https://github.com/kong109/workrex)** project to run isolated agents across remote and local git worktrees. All three are explicitly invoked and leave pstack's automatic routing unchanged.
+
+### `align-intent`
+
+Use `/align-intent` (or `/pstack:align-intent` on Claude Code, `/skill:align-intent` on Pi, `$align-intent` on Codex) to settle ambiguous specs, architectural trade-offs, or issues before writing code.
+
+- **How it works:** The agent researches the codebase, glossary (`CONTEXT.md` or `GLOSSARY.md`), and decision records (`docs/decisions/` or `docs/adr/`), writes a structured decision tree to an isolated session directory (`state.json`), starts its bundled local HTTP/SSE server (`scripts/grill-server.mjs` on `127.0.0.1`), opens the page in your browser, and arms `scripts/wait-answer.mjs` to react to submissions without polling.
+- **What each card shows:** Plain-language `/bro` framing, concrete **Pros** and **Cons** for every option, an expandable technical deep dive (`<details>`), and option-reactive animated SVG visuals (plus a **Compare all** grid) that update live as you click choices.
+- **Recommendations:** Recommendations optimize for the best long-term outcome for the end user and product (UX, correctness, performance, maintainability, and code quality) rather than implementation shortcuts or budget.
+- **Rounds and cleanup:** Click **Submit** to settle a question (unlocking follow-up frontier questions) or **Clarify** to send feedback without committing. After you confirm alignment in chat, the agent shuts down the local server and applies the agreed glossary, ADR, and issue updates.
+- **Requirements:** Node.js locally. Works standalone on any supported harness and pairs directly with `brutal-plan`.
+
+### `brutal-audit`
+
+Use `/brutal-audit` when you want a high-scrutiny, multi-model architecture audit of a repository at one pinned commit.
+
+- **Prerequisites:** Rex, [Workrex](https://github.com/kong109/workrex) (`workrex` on `PATH` with at least one configured remote in `workrex remote list`, such as `winbox`), `agy` (Gemini 4 Neon XHigh) and `claude` (Opus at max effort) installed on the remote host, `claude` (Fable at high effort) locally, and pstack (including `architecture-auditor`) installed on both hosts.
+- **Workflow:**
+  1. Pins `HEAD` (`BASE_SHA`), checks `workrex remote list`, locates `docs/decisions/` (or the repo's decision log), and creates a run folder at `$HOME/.agents/brutal-audit/<repo>/<run-id>/`.
+  2. Launches two blind remote Workrex worktrees at `BASE_SHA` (`agy` Neon XHigh and `claude` Opus Max) running `architecture-auditor` read-only with accepted decisions treated as hypotheses to test in a separate `Decisions worth revisiting` section. Fetches both reports via `scp` and removes both remote worktrees.
+  3. Opens a third local Workrex worktree at `BASE_SHA` (`claude` Fable High) that reads both reports and checks every cited file in the repository, sorting findings into **Confirmed by Both**, **Confirmed, Single Source**, **Not Supported**, and **Unresolved**, resolving **Contradictions**, comparing **Decisions Worth Revisiting** side by side (marked opinion-only), and giving one final verdict justified only by confirmed findings. Removes the local worktree when done.
+  4. Renders a comprehensive, offline single-file HTML presentation (`presentation.html`) of the complete reconciled report (`reconciled.md`) in the run folder.
+- **Read-only guarantee:** None of the three worktrees edit repository files or write ADRs; all temporary worktrees are cleaned up automatically.
+
+### `brutal-plan`
+
+Use `/brutal-plan` after `/brutal-audit` (or on any reconciled review report) to turn findings and revisited decisions into actionable work.
+
+- **Prerequisites:** Rex, [Workrex](https://github.com/kong109/workrex), `gh` authenticated on the repository owner account, and pstack (including `align-intent`) installed locally.
+- **Workflow:**
+  1. Reads `$HOME/.agents/brutal-audit/<repo>/<latest>/reconciled.md` (or a user-supplied review path) and separates confirmed findings, decisions worth revisiting, and unresolved items.
+  2. **Decisions (`align-intent`):** Launches a local max-judgment agent (resolved from pstack's `strongest judgment` role at its highest supported effort via `resolve-models.mjs`) in its own local Workrex worktree (`<run-id>-decisions`) to build and serve an `align-intent` interview page on `127.0.0.1` for **Decisions Worth Revisiting**. Leaves that Rex tab and local server running so you can review it asynchronously (for example, the next day).
+  3. **GitHub issues (`gh`):** While the `align-intent` page is being prepared, deduplicates against open issues and logs one self-contained GitHub issue per confirmed finding to the current project's repository (`issues.json`). Never files `Not Supported` findings or opinion-only decisions.
+  4. **Parallel-wave plan (`plan.md`):** Probes configured Rex remotes (`workrex remote list`, `workrex status --all`) and builds a conflict-free parallel-wave execution plan with a dependency DAG, disjoint file surfaces per wave, and verification gates. Prioritizes running waves on Rex remotes and spills excess lanes locally (`--local`) when remote resources get tight. Stops at the plan without editing source code until you give the go.
+- **Overrides at invocation:** You can override the decision-review model/harness/effort or wave lane locations inline, for example:
+  - `/brutal-plan use gemini-4-neon@xhigh for align-intent and pin Wave 1 to winbox`
+  - `/brutal-plan run all lanes locally`
+
 ## Runtime support
 
 All runtimes share [one skills tree](../plugins/pstack/skills/). A skills-only installation includes the skills, scripts, agent references, and license notices. Claude Code, Codex, GitHub Copilot, Muse, MiniMax Code, and Antigravity use plugin hooks for routing. Kimi adds routing while its plugin is enabled, OMP adds it before main-agent turns, OpenCode adds it at each model step in root sessions, and Pi adds it through an extension that also supplies subagent tools. Grok exposes a routing hint through a skill description, which the model may not follow.
