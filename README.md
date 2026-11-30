@@ -254,6 +254,13 @@ Thanks for helping make this port better. Bug reports, documentation fixes, and 
 
 To support maintenance of this port, [buy the maintainer a coffee](https://buymeacoffee.com/codenyer).
 
+## Third-party skills
+
+This fork vendors three read-only, explicitly invoked third-party skills alongside pstack's own skills. None of them modify project files or pstack's automatic routing.
+
+- [`hyhmrright/brooks-lint`](https://github.com/hyhmrright/brooks-lint) by hyhmrright (MIT, [LICENSE-brooks-lint](LICENSE-brooks-lint)): [`brooks-audit`](plugins/pstack/skills/brooks-audit/SKILL.md) (module dependency graph, cycles, layering, testability seams, Conway's Law alignment) and [`brooks-debt`](plugins/pstack/skills/brooks-debt/SKILL.md) (six decay risks, Pain x Spread scoring, debt repayment roadmap), plus the shared framework files they reference.
+- [`levnikolaevich/claude-code-skills`](https://github.com/levnikolaevich/claude-code-skills) by Lev Nikolaevich (MIT, [LICENSE-claude-code-skills](LICENSE-claude-code-skills)): [`architecture-auditor`](plugins/pstack/skills/architecture-auditor/SKILL.md) (renamed from `ln-56-architecture-auditor`; audits implemented system boundaries, component ownership, contracts, state lifecycles, and dependency structure).
+
 ## License
 
-This port, including its modifications and additions, is also [MIT-licensed](LICENSE), © 2026 Michael Denyer. Original pstack © 2026 Lauren Tan; imported cursor-team-kit and thermos skills © 2026 Cursor. See [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit), [LICENSE-thermos](LICENSE-thermos), and [NOTICE.md](NOTICE.md).
+This port, including its modifications and additions, is also [MIT-licensed](LICENSE), © 2026 Michael Denyer. Original pstack © 2026 Lauren Tan; imported cursor-team-kit and thermos skills © 2026 Cursor; vendored brooks-lint skills © 2025 hyhmrright; vendored architecture-auditor skill © 2026 Lev Nikolaevich. See [LICENSE-cursor-team-kit](LICENSE-cursor-team-kit), [LICENSE-thermos](LICENSE-thermos), [LICENSE-brooks-lint](LICENSE-brooks-lint), [LICENSE-claude-code-skills](LICENSE-claude-code-skills), and [NOTICE.md](NOTICE.md).

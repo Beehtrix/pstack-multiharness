@@ -16,6 +16,11 @@
         "enabledDefault": true
       },
       {
+        "id": "architecture-auditor",
+        "path": "skills/architecture-auditor/SKILL.md",
+        "enabledDefault": true
+      },
+      {
         "id": "arena",
         "path": "skills/arena/SKILL.md",
         "enabledDefault": true
@@ -43,6 +48,16 @@
       {
         "id": "bro",
         "path": "skills/bro/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "brooks-audit",
+        "path": "skills/brooks-audit/SKILL.md",
+        "enabledDefault": true
+      },
+      {
+        "id": "brooks-debt",
+        "path": "skills/brooks-debt/SKILL.md",
         "enabledDefault": true
       },
       {

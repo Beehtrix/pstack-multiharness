@@ -31,6 +31,8 @@ const requiredPortableFiles = [
   "poteto-mode/references/licenses/LICENSE",
   "poteto-mode/references/licenses/LICENSE-cursor-team-kit",
   "poteto-mode/references/licenses/LICENSE-thermos",
+  "poteto-mode/references/licenses/LICENSE-brooks-lint",
+  "poteto-mode/references/licenses/LICENSE-claude-code-skills",
   "poteto-mode/references/licenses/NOTICE.md",
 ];
 
