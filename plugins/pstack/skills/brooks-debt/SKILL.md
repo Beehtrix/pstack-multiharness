@@ -3,7 +3,7 @@ name: brooks-debt
 description: "Read-only technical debt assessment that scans six structural decay risks, scores findings with Pain x Spread, classifies intentional vs. accidental debt, and builds a prioritized repayment roadmap. Run ONLY when requested by name (/brooks-debt, brooks-debt) or when explicitly asked for a technical debt audit or debt repayment roadmap. Do not trigger on general code-quality, architecture, refactoring, or infrastructure health discussion."
 ---
 
-> **Provenance.** Vendored from [hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint) (`skills/brooks-debt/`) by hyhmrright at commit `b383a3d8520563e8967ec9da47584876dce78df1` (MIT License, see [LICENSE.brooks-lint](LICENSE.brooks-lint)). Fork changes: explicit-invocation description, `../brooks-audit/_shared/` paths, removed `metadata` frontmatter key, and closing read-only, decision-log, and `poteto-mode` hand-off note.
+> **Provenance.** Vendored from [hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint) (`skills/brooks-debt/`) by hyhmrright at commit `b383a3d8520563e8967ec9da47584876dce78df1` (MIT License, see [LICENSE.brooks-lint](LICENSE.brooks-lint)). Fork changes: explicit-invocation description, `../brooks-audit/_shared/` paths, removed `metadata` frontmatter key, and closing read-only, language-agnostic discovery, decision-log, and `poteto-mode` hand-off note.
 
 # Brooks-Lint — Tech Debt Assessment
 
@@ -31,5 +31,6 @@ Auto Scope Detection (`../brooks-audit/_shared/common.md`) first.
 ## Fork boundaries and hand-off
 
 - **Read-only.** Output the report in the conversation and never edit code or write files into the project. Skip the History Tracking write to `.brooks-lint-history.json` and the Post-Report Triage writes to `.brooks-lint.yaml` in `../brooks-audit/_shared/common.md`.
+- **Language-agnostic discovery.** Discover the project's language, framework, and tooling stack from the repository itself, along with its own lint, type-check, test, and audit commands. Treat those repository-defined commands and configurations as the authoritative source of language-specific standards rather than imposing external language-, framework-, or tool-specific rules.
 - **Decision records.** Do not write decision records or introduce a new ADR format. When this audit surfaces a decision worth recording, note it in the report and point to the project's existing decision-log convention, such as `docs/decisions/`.
 - **Implementing changes.** Do not apply fixes from this skill. Route any recommended changes through pstack's normal workflow with the **poteto-mode** skill.

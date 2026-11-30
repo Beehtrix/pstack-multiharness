@@ -2,6 +2,13 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-Claude rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 0.9.154 - Vendor codebase-auditor and add language-agnostic discovery
+
+Vendors `codebase-auditor` alongside the three existing read-only audit and debt skills, updates cross-auditor descriptions to state the division of labour, and adds language-agnostic stack and command discovery guidance across all four vendored skills.
+
+- **`codebase-auditor`.** Imported from `levnikolaevich/claude-code-skills` (`8098459`, MIT, renamed from `ln-54-codebase-auditor`) for whole-codebase, code-level audits covering anti-patterns, bypassed quality gates, security, dependency health, diagnosability, concurrency, and lifecycle risks. Explicit-invocation description states the division of labour across `codebase-auditor`, `architecture-auditor`, `brooks-audit`, and the `thermo-nuclear-*` branch-diff skills, and routes findings to `brooks-debt` for ranking or `poteto-mode` for fixing.
+- **Language-agnostic discovery.** Added a consistent closing note to `codebase-auditor`, `architecture-auditor`, `brooks-audit`, and `brooks-debt` instructing each skill to discover the target project's stack and repository-defined lint, type-check, test, and audit commands as the authoritative source of language-specific standards.
+
 ## 0.9.153 - Vendor brooks-audit, brooks-debt, and architecture-auditor
 
 Vendors three read-only, explicitly invoked third-party skills alongside pstack's own skills without changing automatic routing or session hooks (PR #41).

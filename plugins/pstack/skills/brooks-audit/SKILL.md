@@ -1,9 +1,9 @@
 ---
 name: brooks-audit
-description: "Read-only architecture audit that maps the module dependency graph (Mermaid), detects circular dependencies, checks layering integrity, assesses testability seams, and checks Conway's Law alignment (plus an optional codebase onboarding tour). Run ONLY when requested by name (/brooks-audit, brooks-audit) or when explicitly asked for a dependency-graph or cycle architecture audit. Use architecture-auditor instead for system boundaries, component ownership, contracts, and state lifecycles; use architect for pre-implementation design; use improve-codebase-architecture for refactoring proposals. Do not trigger on general code-quality, architecture, or refactoring discussion."
+description: "Read-only architecture audit that maps the module dependency graph (Mermaid), detects circular dependencies, checks layering integrity, assesses testability seams, and checks Conway's Law alignment (plus an optional codebase onboarding tour). Run ONLY when requested by name (/brooks-audit, brooks-audit) or when explicitly asked for a dependency-graph or cycle architecture audit. Use architecture-auditor instead for system boundaries, component ownership, contracts, and state lifecycles; use codebase-auditor for whole-codebase code-level health and security; use architect for pre-implementation design; use improve-codebase-architecture for refactoring proposals. Do not trigger on general code-quality, architecture, or refactoring discussion."
 ---
 
-> **Provenance.** Vendored from [hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint) (`skills/brooks-audit/`) by hyhmrright at commit `b383a3d8520563e8967ec9da47584876dce78df1` (MIT License, see [LICENSE.brooks-lint](LICENSE.brooks-lint)). Fork changes: explicit-invocation description, local `_shared/` paths, removed `metadata` frontmatter key, and closing read-only, decision-log, and `poteto-mode` hand-off note.
+> **Provenance.** Vendored from [hyhmrright/brooks-lint](https://github.com/hyhmrright/brooks-lint) (`skills/brooks-audit/`) by hyhmrright at commit `b383a3d8520563e8967ec9da47584876dce78df1` (MIT License, see [LICENSE.brooks-lint](LICENSE.brooks-lint)). Fork changes: explicit-invocation description, local `_shared/` paths, removed `metadata` frontmatter key, and closing read-only, language-agnostic discovery, decision-log, and `poteto-mode` hand-off note.
 
 # Brooks-Lint — Architecture Audit
 
@@ -37,5 +37,6 @@ than diagnoses — no Health Score, no Iron Law findings.
 ## Fork boundaries and hand-off
 
 - **Read-only.** Output the report in the conversation and never edit code or write files into the project. Skip the History Tracking write to `.brooks-lint-history.json` and the Post-Report Triage writes to `.brooks-lint.yaml` in `_shared/common.md`.
+- **Language-agnostic discovery.** Discover the project's language, framework, and tooling stack from the repository itself, along with its own lint, type-check, test, and audit commands. Treat those repository-defined commands and configurations as the authoritative source of language-specific standards rather than imposing external language-, framework-, or tool-specific rules.
 - **Decision records.** Do not write decision records or introduce a new ADR format. When this audit surfaces a decision worth recording, note it in the report and point to the project's existing decision-log convention, such as `docs/decisions/`.
 - **Implementing changes.** Do not apply fixes from this skill. Route any recommended changes through pstack's normal workflow with the **poteto-mode** skill.
