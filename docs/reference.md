@@ -4,7 +4,7 @@ Start with the [README](../README.md) for installation and your first task.
 
 ## Slash commands
 
-The package includes 75 skill directories: 51 public skills and 24 `principle-*` references. Claude Code uses `/pstack:<name>`, Pi uses `/skill:<name>`, and Muse lists each user-invocable skill as `/<name>`. In Codex, mention a skill with `$<name>`, such as `$poteto-mode`, or pick one from `/skills`.
+The package includes 76 skill directories: 52 public skills and 24 `principle-*` references. Claude Code uses `/pstack:<name>`, Pi uses `/skill:<name>`, and Muse lists each user-invocable skill as `/<name>`. In Codex, mention a skill with `$<name>`, such as `$poteto-mode`, or pick one from `/skills`.
 
 Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 
@@ -61,6 +61,7 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 | `/architecture-auditor` | read-only audit of implemented architecture covering system boundaries, ownership, contracts, state lifecycles, and dependency structure |
 | `/codebase-auditor` | read-only whole-codebase, code-level audit for anti-patterns, bypassed quality gates, security, dependency health, diagnosability, concurrency, and lifecycle risks |
 | `/brutal-audit` | dual-model blind remote architecture audit (Antigravity Neon XHigh + Claude Opus Max) reconciled locally against code (Claude Fable High) with a standalone HTML presentation |
+| `/brutal-plan` | turn a reconciled audit or review into a live local `align-intent` decision review (max-judgment agent), GitHub issues for confirmed findings, and a parallel-wave remediation plan across Rex remotes and local spillover (model and lane locations overridable) |
 
 ## Runtime support
 
@@ -252,7 +253,7 @@ CI also checks shell scripts, workflows, Markdown, relative links, and the bundl
 
 The skill tree is synced against upstream `0b46ec3` (v0.15.46). The thermos skills and agents are synced against `118e73b` (thermos 1.0.0).
 
-This repository ports Lauren Tan's pstack from Cursor to Claude Code and shares the skills with other runtimes. It includes six cursor-team-kit skills, the three thermos skills with their two review subagents, an independently authored `babysit` skill, a fork-authored `brutal-audit` skill, and four vendored read-only audit and debt skills (`brooks-audit`, `brooks-debt`, `architecture-auditor`, and `codebase-auditor`). The port supplies Claude Code plugin registration and routing, Codex manifests, the Codex tool mapping, the Pi package, extension, and tool mapping, the GitHub Copilot hooks and tool mapping, and the Muse native plugin, routing hook, and tool mapping.
+This repository ports Lauren Tan's pstack from Cursor to Claude Code and shares the skills with other runtimes. It includes six cursor-team-kit skills, the three thermos skills with their two review subagents, an independently authored `babysit` skill, two fork-authored audit workflow skills (`brutal-audit` and `brutal-plan`), and four vendored read-only audit and debt skills (`brooks-audit`, `brooks-debt`, `architecture-auditor`, and `codebase-auditor`). The port supplies Claude Code plugin registration and routing, Codex manifests, the Codex tool mapping, the Pi package, extension, and tool mapping, the GitHub Copilot hooks and tool mapping, and the Muse native plugin, routing hook, and tool mapping.
 
 Cursor-specific automations, sticky-mode metadata, the Grok Bot UI workflow, and the Cursor UI tutorial are excluded. [tools/upstream.json](../tools/upstream.json) records the revisions and exclusions, [tools/substitutions.json](../tools/substitutions.json) holds the Cursor-to-Claude rewrite rules, and [CHANGES.md](../CHANGES.md) records each release. The bundled `thermo-nuclear-code-quality-review` provides a maintainability review when a workflow calls for one, `thermo-nuclear-review` a correctness and security audit, and `thermos` runs both as parallel subagents.
 
