@@ -63,7 +63,7 @@ HANDLE_NEON="${RUN_ID}-neon"
 HANDLE_OPUS="${RUN_ID}-opus"
 
 workrex add "$HANDLE_NEON" --remote "$REMOTE" --base "$BASE_SHA" --name "$HANDLE_NEON" -b \
-  -a "agy --model gemini-4-neon-xhigh --dangerously-skip-permissions --add-dir $REPORT_DIR" \
+  -a "agy --model gemini-4-neon --effort xhigh --dangerously-skip-permissions --add-dir $REPORT_DIR" \
   -P "$RUN_DIR/prompt-neon.md"
 
 workrex add "$HANDLE_OPUS" --remote "$REMOTE" --base "$BASE_SHA" --name "$HANDLE_OPUS" -b \
@@ -77,7 +77,7 @@ Wait for both auditors to finish using one background wait (avoid polling loops)
 workrex wait "$HANDLE_NEON" "$HANDLE_OPUS" --status done --timeout 3600
 ```
 
-- If `workrex wait` exits `4` (stalled or dialog) or `3` (exited), inspect with `workrex status "$HANDLE_NEON" "$HANDLE_OPUS"` and `workrex capture <handle> -n 120`. Clear a routine folder-trust prompt or nudge a missing report with `workrex send`, then resume `workrex wait`.
+- Handle non-zero `workrex wait` exits: for `1` (timeout), inspect progress with `workrex status` / `workrex capture` and extend `workrex wait` or report; for `2` (unknown worktree), check `workrex list` and report or relaunch; for `4` (stalled or dialog) or `3` (exited), inspect with `workrex status "$HANDLE_NEON" "$HANDLE_OPUS"` and `workrex capture <handle> -n 120`, clear a routine folder-trust prompt or nudge a missing report with `workrex send`, then resume `workrex wait`.
 - Once both reach `done`, collect both reports locally:
   ```sh
   scp "$REMOTE_HOST:$REPORT_DIR/auditor-neon.md" "$RUN_DIR/auditor-neon.md"

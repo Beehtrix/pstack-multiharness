@@ -39,7 +39,7 @@ When invoking this skill, the user may override defaults inline:
    - **Decisions Worth Revisiting:** every decision entry with each auditor's and reconciler's reasoning.
    - **Unresolved items:** kept separate (not logged as implementation issues unless the user explicitly asks).
    - **Not supported items:** excluded from issue filing.
-3. Resolve the max-judgment agent for Track A:
+3. Resolve the max-judgment agent for Track A (invoking `/brutal-plan` counts as explicit operator authorization for pstack's `strongest judgment` role):
    - If the user passed a model/harness/effort override, use it.
    - Otherwise resolve pstack's `strongest judgment` role from the active override sheet using [resolve-models.mjs](../poteto-mode/scripts/resolve-models.mjs) (passing `--session <this-harness> --active "strongest judgment"` and falling back to the `strongest judgment` line in [poteto-mode](../poteto-mode/SKILL.md#models) when no sheet exists).
    - Upgrade effort to `max` (or the highest effort that model and harness accept in [providers.json](../poteto-mode/scripts/providers.json) and [harnesses.json](../poteto-mode/scripts/harnesses.json), such as `xhigh` on models without `max`) unless the user explicitly overrode the effort.

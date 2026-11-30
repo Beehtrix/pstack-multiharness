@@ -66,7 +66,7 @@ Find each skill's instructions in the [skills tree](../plugins/pstack/skills/).
 
 ## Fork-specific workflows
 
-These three skills are built for this fork's personal setup and workflow rather than upstream pstack. `brutal-audit` and `brutal-plan` work in conjunction with **Rex** and the **[Workrex](https://github.com/kong109/workrex)** project to run isolated agents across remote and local git worktrees. All three are explicitly invoked and leave pstack's automatic routing unchanged.
+These three skills are built for this fork's personal setup and workflow rather than upstream pstack. `brutal-audit` and `brutal-plan` work in conjunction with **Rex** and the **[Workrex](https://github.com/kong109/workrex)** project to run isolated agents across remote and local git worktrees, and trigger only on explicit request; `align-intent` runs via `/align-intent` or when resolving ambiguous specs before coding. None of the three alter pstack's automatic routing.
 
 ### `align-intent`
 
