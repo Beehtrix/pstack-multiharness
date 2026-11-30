@@ -2,6 +2,14 @@
 
 This file is the release changelog, with one `## <version> - <title>` entry per release, newest first. The Cursor-to-Claude rewrite rules live in [`tools/substitutions.json`](tools/substitutions.json), and the [sync boundary](CONTRIBUTING.md#the-sync-boundary) in `CONTRIBUTING.md` defines how a change to upstream's skill content is declared.
 
+## 0.9.153 - Vendor brooks-audit, brooks-debt, and architecture-auditor
+
+Vendors three read-only, explicitly invoked third-party skills alongside pstack's own skills without changing automatic routing or session hooks (PR #41).
+
+- **`brooks-audit` and `brooks-debt`.** Imported from `hyhmrright/brooks-lint` (`b383a3d`, MIT) for Mermaid module dependency graphs, cycle checks, layering, testability seams, Conway's Law checks, six decay risks, Pain x Spread scoring, and repayment roadmaps. The five referenced `_shared/` files live under `plugins/pstack/skills/brooks-audit/_shared/` so OpenCode and `skills` CLI installs stay valid.
+- **`architecture-auditor`.** Imported from `levnikolaevich/claude-code-skills` (`8098459`, MIT, renamed from `ln-56-architecture-auditor`) for standalone audits of implemented system boundaries, component ownership, contracts, and state lifecycles.
+- **Explicit invocation, hand-off, and attribution.** Each imported `SKILL.md` rewrites its frontmatter description to trigger only on explicit request and distinguish the two auditors, adds a provenance header, keeps the skill strictly read-only (skipping `.brooks-lint-history.json` and `.brooks-lint.yaml` writes and pointing decision records to existing project logs), routes recommended fixes to `poteto-mode`, and preserves MIT licenses beside each skill and in `PORTABLE_ASSETS`.
+
 ## 0.9.152 - Effort pills, compact layout, and per-slot Copy, Paste, and Apply all in pstack-effort
 
 The `/pstack-effort` HTML editor now renders effort levels as compact color-coded pills, compresses vertical spacing across roles and slots, and adds **Copy**, **Paste**, and **Apply all** actions to every entry alongside a toolbar **Undo** button.
