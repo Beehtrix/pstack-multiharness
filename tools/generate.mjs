@@ -77,6 +77,14 @@ export const PORTABLE_ASSETS = [
     target: "poteto-mode/references/licenses/LICENSE-cursor-team-kit",
   },
   { source: "LICENSE-thermos", target: "poteto-mode/references/licenses/LICENSE-thermos" },
+  {
+    source: "LICENSE-brooks-lint",
+    target: "poteto-mode/references/licenses/LICENSE-brooks-lint",
+  },
+  {
+    source: "LICENSE-claude-code-skills",
+    target: "poteto-mode/references/licenses/LICENSE-claude-code-skills",
+  },
   { source: "NOTICE-skills.md", target: "poteto-mode/references/licenses/NOTICE.md" },
 ];
 
